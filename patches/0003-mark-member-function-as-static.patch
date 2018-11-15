@@ -1,0 +1,33 @@
+From 435fdcee13b0466866306b838e704e246e77ac3f Mon Sep 17 00:00:00 2001
+From: Sergii Piatakov <sergii.piatakov@globallogic.com>
+Date: Thu, 15 Nov 2018 15:45:44 +0200
+Subject: [PATCH 3/3] mark member-function as `static`
+
+In fact the `Calculator` class doesn't have member-variable, so we can
+mark `Add` and `Mul` as `static` and use them without an instance.
+
+Signed-off-by: Sergii Piatakov <sergii.piatakov@globallogic.com>
+---
+ calculator.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/calculator.h b/calculator.h
+index b4daa70..0731e15 100644
+--- a/calculator.h
++++ b/calculator.h
+@@ -4,10 +4,11 @@
+ class Calculator
+ {
+     public:
++<<<<<<< HEAD
+ 
+         int Add (double, double);
+         int Sub (double, double);
+-
++        static int Mul (double, double);
+ 
+ };
+ 
+-- 
+2.51.0.windows.2
+
