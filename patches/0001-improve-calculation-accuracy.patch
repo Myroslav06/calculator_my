@@ -1,0 +1,51 @@
+From 98a9d6da31b6b21aef90ca70c980a67b810f1c55 Mon Sep 17 00:00:00 2001
+From: Sergii Piatakov <sergii.piatakov@globallogic.com>
+Date: Thu, 15 Nov 2018 15:21:34 +0200
+Subject: [PATCH 1/2] improve calculation accuracy
+
+Allow using float point arguments to avoid truncation.
+
+Test: Add (4.9, 4.9) should return 10.
+Signed-off-by: Sergii Piatakov <sergii.piatakov@globallogic.com>
+---
+ calculator.cpp | 4 ++--
+ calculator.h   | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/calculator.cpp b/calculator.cpp
+index 47f7a5f..f323e14 100644
+--- a/calculator.cpp
++++ b/calculator.cpp
+@@ -1,11 +1,11 @@
+ #include "calculator.h"
+ 
+-int Calculator::Add (int a, int b)
++int Calculator::Add (double a, double b)
+ {
+ 	return a + b;
+ }
+ 
+-int Calculator::Sub (int a, int b)
++int Calculator::Sub (double a, double b)
+ {
+ 	return Add (a, -b);
+ }
+diff --git a/calculator.h b/calculator.h
+index 6285e45..70f1a5d 100644
+--- a/calculator.h
++++ b/calculator.h
+@@ -5,9 +5,11 @@ class Calculator
+ {
+ 
+     public:
++
+         int Add (int, int);
+         int Sub (int, int);
+ 
++
+ };
+ 
+ #endif//CALCULATOR_H
+-- 
+2.51.0.windows.2
+
